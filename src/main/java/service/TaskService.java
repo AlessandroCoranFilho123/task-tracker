@@ -2,24 +2,34 @@ package main.java.service;
 
 import main.java.model.Status;
 
-import java.io.*;
-import java.util.Scanner;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.io.FileWriter;
 import java.io.IOException;
 
 public class TaskService {
-    public static int id = 1;
-    public static void add () {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Task description: ");
-        String description = sc.nextLine();
+    static int id;
+    static int last_id;
 
-        try (FileWriter myWriter = new FileWriter("data.json", true)) {
-            myWriter.write(("\n   {\n   ") + ("  id: ") + id + (",\n   ") +
-                    ("  description: ") + description.strip() + (",\n   ") +
-                    ("  status: ") + Status.TODO + ("\n   },"));
+    public static int getPath() {
+        Path path = Paths.get("task.json");
+        if (Files.exists(path)) {
+            return last_id;
+        } else {
+            return id = 1;
+        }
+    }
+
+    public static void add (String description) {
+        try (FileWriter myWriter = new FileWriter("task.json", true)) {
+            myWriter.write(("{\n  ") + ("id: ") + id + (",\n  ") +
+                    ("description: ") + description + (",\n  ") +
+                    ("status: ") + Status.TODO + ("\n},\n"));
             System.out.printf("Task added successfully (ID %d)", id);
             id++;
+            last_id = id;
         } catch (IOException e) {
             System.out.println("An error occurred.");
         }

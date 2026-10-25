@@ -32,7 +32,7 @@ public class Task {
             }
             switch (Formatter.filter(choice)) {
                 case "add":
-                    TaskService.add();
+                    TaskService.add(Formatter.task(choice));
                     break;
                 case "update":
                 case "delete":
