@@ -1,6 +1,7 @@
 package main.java.model;
 import main.java.service.Formatter;
 import main.java.service.TaskService;
+
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -23,7 +24,7 @@ import java.util.Scanner;
                 System.out.print("\n[ list in-progress ] - LIST IN PROGRESS");
                 System.out.print("\n[ exit ] - EXIT");
                 System.out.print("\n**************************************\n");
-                System.out.print("Choice: ");
+                System.out.print("task-cli ");
                 choice = sc.nextLine()
                         .trim()
                         .toLowerCase();
@@ -35,8 +36,13 @@ import java.util.Scanner;
 
                 switch (Formatter.filter(choice)) {
                     case "add":
-                        TaskService.add(Formatter.task(choice));
-                        break;
+                        if (Formatter.task(choice).trim().isEmpty()) {
+                            System.out.println("Description is blank!");
+                            menu();
+                        } else {
+                            TaskService.add(Formatter.task(choice));
+                            break;
+                        }
                     case "update":
                     case "delete":
                     case "mark-in-progress":
