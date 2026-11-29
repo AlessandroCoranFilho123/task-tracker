@@ -2,11 +2,10 @@ package main.java.model;
 import main.java.service.Formatter;
 import main.java.service.TaskService;
 
-import java.io.IOException;
 import java.util.Scanner;
 
     public class Task {
-        public static void menu() throws IOException {
+        public static void menu() {
             Scanner sc = new Scanner(System.in);
             String choice;
             do {
@@ -36,8 +35,8 @@ import java.util.Scanner;
 
                 switch (Formatter.filter(choice)) {
                     case "add":
-                        if (Formatter.task(choice).trim().isEmpty()) {
-                            System.out.println("Description is blank!");
+                        if (Formatter.task(choice).isBlank()) {
+                            System.out.print("Description is blank!");
                             menu();
                         } else {
                             TaskService.add(Formatter.task(choice));
