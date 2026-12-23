@@ -1,8 +1,23 @@
 package main.java.model;
 
 public enum Status {
-    DONE,
-    IN_PROGRESS,
-    TODO
+    TODO("todo"),
+    IN_PROGRESS("in-progress"),
+    DONE("done");
+
+    private final String value;
+
+    Status(String value) {
+        this.value = value;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    @Override
+    public String toString() {
+        return value;
+    }
 }
 
